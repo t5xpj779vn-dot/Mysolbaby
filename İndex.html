@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>mysolbaby</title>
+  <style>
+    body { font-family: 'Poppins', sans-serif; background: #fff5f7; margin: 0; padding: 20px; text-align: center; color: #333; }
+    .container { max-width: 500px; margin: auto; }
+    .header { background: linear-gradient(135deg, #ff69b4, #ff1493); color: white; padding: 30px; border-radius: 20px; }
+    .countdown { font-size: 2.8em; font-weight: bold; color: #d81b60; margin: 25px 0; }
+    .wallet { background: white; padding: 18px; border-radius: 15px; margin: 20px 0; box-shadow: 0 5px 20px rgba(255,105,180,0.2); }
+    .btn { background: #ff69b4; color: white; padding: 12px 25px; border-radius: 30px; text-decoration: none; display: inline-block; margin: 10px; font-weight: 600; }
+    .btn:hover { background: #ff1493; }
+    .qr img { width: 180px; margin: 15px 0; border-radius: 12px; }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>mysolbaby</h1>
+    <p>Baby is 97 days old!<br>$BABY token coming soon!</p>
+  </div>
+
+  <div class="countdown" id="countdown">Calculating...</div>
+
+  <div class="wallet">
+    <p><strong>Solana Wallet (Phantom):</strong></p>
+    <p style="font-family: monospace; word-break: break-all; font-size: 0.9em;">2UifCgN86L5XJ3fagfgvWzTCUot4XJV2vUhpEzfFBJXe</p>
+    <button class="btn" onclick="copy()">Copy Wallet</button>
+  </div>
+
+  <div class="qr">
+    <p><strong>QR Code:</strong></p>
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=2UifCgN86L5XJ3fagfgvWzTCUot4XJV2vUhpEzfFBJXe" alt="QR">
+  </div>
+
+  <a href="https://twitter.com/mysolbaby" class="btn">Follow on X</a>
+</div>
+
+<script>
+  const birth = new Date("2026-05-15").getTime();
+  setInterval(() => {
+    const diff = birth - Date.now();
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    document.getElementById("countdown").innerText = days + " days " + hours + " hours to birth!";
+    if (days <= 0) document.getElementById("countdown").innerText = "Born!";
+  }, 1000);
+
+  function copy() {
+    navigator.clipboard.writeText("2UifCgN86L5XJ3fagfgvWzTCUot4XJV2vUhpEzfFBJXe");
+    alert("Wallet copied!");
+  }
+</script>
+</body>
+</html>
